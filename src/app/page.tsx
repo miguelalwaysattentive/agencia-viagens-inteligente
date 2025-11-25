@@ -1,14 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { SearchSection } from "./components/SearchSection";
-import { AccommodationSelection } from "./components/AccommodationSelection";
-import { TravelOptions } from "./components/TravelOptions";
-import { PaymentSection } from "./components/PaymentSection";
-import { AccountCreation } from "./components/AccountCreation";
-import { LoginModal } from "./components/LoginModal";
-import { Testimonials } from "./components/Testimonials";
-import { Plane, LogIn, User, LogOut, Globe } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Plane, Globe, LogIn, User, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -16,89 +9,76 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useLanguage } from "@/contexts/LanguageContext";
-import type { Language } from "@/lib/translations";
-
-export type AccommodationType = "hotel" | "apartment" | "hostel" | "villa" | "other";
-
-export interface SearchData {
-  origin: string;
-  destination: string;
-  checkIn: Date;
-  checkOut: Date;
-}
-
-export interface TravelOption {
-  id: string;
-  type: "economic" | "balanced" | "premium";
-  title: string;
-  description: string;
-  accommodation: {
-    name: string;
-    rating: number;
-    type: string;
-    amenities: string[];
-  };
-  flight: {
-    departure: string;
-    arrival: string;
-    duration: string;
-    airline: string;
-  };
-  basePrice: number;
-  finalPrice: number;
-  recommended?: boolean;
-}
 
 export default function Home() {
-  const { language, setLanguage, t } = useLanguage();
-  const [step, setStep] = useState<"search" | "accommodation" | "options" | "payment" | "account">("search");
-  const [searchData, setSearchData] = useState<SearchData | null>(null);
-  const [accommodationType, setAccommodationType] = useState<AccommodationType | null>(null);
-  const [selectedOption, setSelectedOption] = useState<TravelOption | null>(null);
-  const [showLogin, setShowLogin] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const [user, setUser] = useState<string | null>(null);
 
-  const handleSearch = (data: SearchData) => {
-    setSearchData(data);
-    setStep("accommodation");
-  };
+  // Garantir que está montado no cliente
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
-  const handleAccommodationSelect = (type: AccommodationType) => {
-    setAccommodationType(type);
-    setStep("options");
-  };
+  // Sistema de lembrete quando página fica em segundo plano por 5 minutos
+  useEffect(() => {
+    if (!isMounted) return;
 
-  const handleOptionSelect = (option: TravelOption) => {
-    setSelectedOption(option);
-    setStep("payment");
-  };
+    let hiddenTime: number | null = null;
+    let reminderTimeout: NodeJS.Timeout | null = null;
 
-  const handlePaymentComplete = () => {
-    setStep("account");
-  };
+    const handleVisibilityChange = () => {
+      if (typeof document === 'undefined') return;
 
-  const handleAccountCreated = () => {
-    setStep("search");
-    setSearchData(null);
-    setAccommodationType(null);
-    setSelectedOption(null);
-  };
+      if (document.hidden) {
+        // Página foi para segundo plano
+        hiddenTime = Date.now();
+        
+        // Configura lembrete para 5 minutos (300000ms)
+        reminderTimeout = setTimeout(() => {
+          // Verifica se ainda está em segundo plano
+          if (document.hidden) {
+            // Envia notificação se permitido
+            if (typeof window !== 'undefined' && "Notification" in window && Notification.permission === "granted") {
+              new Notification("SkyGo - Volte para continuar!", {
+                body: "Sua viagem dos sonhos está esperando por você! 🌍✈️",
+                icon: "/icon.svg",
+                tag: "skygo-reminder"
+              });
+            }
+          }
+        }, 300000); // 5 minutos
+      } else {
+        // Página voltou para primeiro plano
+        if (reminderTimeout) {
+          clearTimeout(reminderTimeout);
+          reminderTimeout = null;
+        }
+        hiddenTime = null;
+      }
+    };
 
-  const handleLogin = (email: string) => {
-    setUser(email);
-  };
+    // Solicita permissão para notificações
+    if (typeof window !== 'undefined' && "Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission();
+    }
+
+    if (typeof document !== 'undefined') {
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+    }
+
+    return () => {
+      if (typeof document !== 'undefined') {
+        document.removeEventListener("visibilitychange", handleVisibilityChange);
+      }
+      if (reminderTimeout) {
+        clearTimeout(reminderTimeout);
+      }
+    };
+  }, [isMounted]);
 
   const handleLogout = () => {
     setUser(null);
   };
-
-  const languages: { code: Language; name: string; flag: string }[] = [
-    { code: 'pt', name: 'Português', flag: '🇵🇹' },
-    { code: 'en', name: 'English', flag: '🇬🇧' },
-    { code: 'es', name: 'Español', flag: '🇪🇸' },
-    { code: 'fr', name: 'Français', flag: '🇫🇷' },
-  ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950">
@@ -113,10 +93,10 @@ export default function Home() {
               </div>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                  {t.appName}
+                  SkyGo
                 </h1>
                 <p className="text-xs sm:text-sm text-gray-400 hidden sm:block">
-                  {t.appTagline}
+                  Sua viagem dos sonhos começa aqui
                 </p>
               </div>
             </div>
@@ -128,22 +108,26 @@ export default function Home() {
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="sm" className="text-gray-300 hover:text-white hover:bg-gray-800">
                     <Globe className="w-4 h-4 mr-2" />
-                    <span className="hidden sm:inline">
-                      {languages.find(l => l.code === language)?.flag}
-                    </span>
+                    <span className="hidden sm:inline">🇵🇹</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="bg-gray-900 border-gray-700">
-                  {languages.map((lang) => (
-                    <DropdownMenuItem
-                      key={lang.code}
-                      onClick={() => setLanguage(lang.code)}
-                      className="text-gray-300 hover:text-white hover:bg-gray-800 cursor-pointer"
-                    >
-                      <span className="mr-2">{lang.flag}</span>
-                      {lang.name}
-                    </DropdownMenuItem>
-                  ))}
+                  <DropdownMenuItem className="text-gray-300 hover:text-white hover:bg-gray-800 cursor-pointer">
+                    <span className="mr-2">🇵🇹</span>
+                    Português
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="text-gray-300 hover:text-white hover:bg-gray-800 cursor-pointer">
+                    <span className="mr-2">🇬🇧</span>
+                    English
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="text-gray-300 hover:text-white hover:bg-gray-800 cursor-pointer">
+                    <span className="mr-2">🇪🇸</span>
+                    Español
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="text-gray-300 hover:text-white hover:bg-gray-800 cursor-pointer">
+                    <span className="mr-2">🇫🇷</span>
+                    Français
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
@@ -153,7 +137,7 @@ export default function Home() {
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="sm" className="text-gray-300 hover:text-white hover:bg-gray-800">
                       <User className="w-4 h-4 mr-2" />
-                      <span className="hidden sm:inline">{t.myAccount}</span>
+                      <span className="hidden sm:inline">Minha Conta</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="bg-gray-900 border-gray-700">
@@ -165,18 +149,17 @@ export default function Home() {
                       className="text-gray-300 hover:text-white hover:bg-gray-800 cursor-pointer"
                     >
                       <LogOut className="w-4 h-4 mr-2" />
-                      {t.logout}
+                      Sair
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : (
                 <Button
-                  onClick={() => setShowLogin(true)}
                   size="sm"
                   className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
                 >
                   <LogIn className="w-4 h-4 mr-2" />
-                  <span className="hidden sm:inline">{t.login}</span>
+                  <span className="hidden sm:inline">Entrar</span>
                 </Button>
               )}
             </div>
@@ -186,59 +169,29 @@ export default function Home() {
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-6 sm:py-12">
-        {step === "search" && (
-          <>
-            <SearchSection onSearch={handleSearch} />
-            <Testimonials />
-          </>
-        )}
-        
-        {step === "accommodation" && searchData && (
-          <AccommodationSelection 
-            searchData={searchData}
-            onSelect={handleAccommodationSelect}
-            onBack={() => setStep("search")}
-          />
-        )}
-        
-        {step === "options" && searchData && accommodationType && (
-          <TravelOptions
-            searchData={searchData}
-            accommodationType={accommodationType}
-            onSelect={handleOptionSelect}
-            onBack={() => setStep("accommodation")}
-          />
-        )}
-        
-        {step === "payment" && selectedOption && (
-          <PaymentSection
-            option={selectedOption}
-            onComplete={handlePaymentComplete}
-            onBack={() => setStep("options")}
-          />
-        )}
-        
-        {step === "account" && selectedOption && searchData && (
-          <AccountCreation
-            option={selectedOption}
-            searchData={searchData}
-            onComplete={handleAccountCreated}
-          />
-        )}
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
+            Encontre sua próxima aventura
+          </h2>
+          <p className="text-xl text-gray-400 mb-12">
+            Compare voos e hotéis em um só lugar. Economize tempo e dinheiro.
+          </p>
+          
+          <div className="bg-gray-900/90 border border-gray-700 rounded-2xl p-8 shadow-2xl">
+            <p className="text-gray-300 text-lg">
+              Sistema de busca em desenvolvimento...
+            </p>
+          </div>
+        </div>
       </main>
 
       {/* Footer */}
       <footer className="bg-gray-900/80 backdrop-blur-sm border-t border-gray-800 mt-12">
         <div className="container mx-auto px-4 py-6 sm:py-8 text-center text-sm text-gray-400">
-          <p>© 2024 {t.appName}. {t.allRights}.</p>
-          <p className="mt-2">{t.platformDesc}</p>
+          <p>© 2024 SkyGo. Todos os direitos reservados.</p>
+          <p className="mt-2">Plataforma inteligente de comparação de viagens</p>
         </div>
       </footer>
-
-      {/* Login Modal */}
-      {showLogin && (
-        <LoginModal onClose={() => setShowLogin(false)} onLogin={handleLogin} />
-      )}
     </div>
   );
 }
