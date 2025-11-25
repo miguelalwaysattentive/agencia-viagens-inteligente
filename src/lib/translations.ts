@@ -3,7 +3,7 @@ export type Language = 'pt' | 'en' | 'es' | 'fr';
 export const translations = {
   pt: {
     // Header
-    appName: 'SkyGo',
+    appName: 'SkyGoo',
     appTagline: 'Viagens inteligentes ao seu alcance',
     login: 'Entrar',
     logout: 'Sair',
@@ -44,7 +44,7 @@ export const translations = {
     othersDesc: 'Opções alternativas',
     select: 'Selecionar',
     backToSearch: 'Voltar à pesquisa',
-    tipTitle: '💡 Dica SkyGo',
+    tipTitle: '💡 Dica SkyGoo',
     tipDescription: 'Após selecionar o tipo de alojamento, apresentaremos 3 opções personalizadas: Económica, Preço/Qualidade e Premium - todas com qualidade garantida!',
     
     // Travel Options
@@ -163,14 +163,14 @@ export const translations = {
     
     // Login
     loginTitle: 'Entrar na sua conta',
-    loginDesc: 'Aceda à sua conta SkyGo',
+    loginDesc: 'Aceda à sua conta SkyGoo',
     noAccount: 'Não tem conta?',
     signUp: 'Criar conta',
     forgotPassword: 'Esqueceu a palavra-passe?',
     
     // Testimonials
     testimonialsTitle: 'O que dizem os nossos clientes',
-    testimonialsDesc: 'Milhares de viajantes confiam na SkyGo',
+    testimonialsDesc: 'Milhares de viajantes confiam na SkyGoo',
     
     // Footer
     allRights: 'Todos os direitos reservados',
@@ -178,7 +178,7 @@ export const translations = {
   },
   en: {
     // Header
-    appName: 'SkyGo',
+    appName: 'SkyGoo',
     appTagline: 'Smart travel at your fingertips',
     login: 'Login',
     logout: 'Logout',
@@ -219,7 +219,7 @@ export const translations = {
     othersDesc: 'Alternative options',
     select: 'Select',
     backToSearch: 'Back to search',
-    tipTitle: '💡 SkyGo Tip',
+    tipTitle: '💡 SkyGoo Tip',
     tipDescription: 'After selecting the accommodation type, we will present 3 personalized options: Economic, Price/Quality and Premium - all with guaranteed quality!',
     
     // Travel Options
@@ -338,14 +338,14 @@ export const translations = {
     
     // Login
     loginTitle: 'Login to your account',
-    loginDesc: 'Access your SkyGo account',
+    loginDesc: 'Access your SkyGoo account',
     noAccount: "Don't have an account?",
     signUp: 'Sign up',
     forgotPassword: 'Forgot password?',
     
     // Testimonials
     testimonialsTitle: 'What our customers say',
-    testimonialsDesc: 'Thousands of travelers trust SkyGo',
+    testimonialsDesc: 'Thousands of travelers trust SkyGoo',
     
     // Footer
     allRights: 'All rights reserved',
@@ -353,7 +353,7 @@ export const translations = {
   },
   es: {
     // Header
-    appName: 'SkyGo',
+    appName: 'SkyGoo',
     appTagline: 'Viajes inteligentes a tu alcance',
     login: 'Iniciar sesión',
     logout: 'Cerrar sesión',
@@ -394,7 +394,7 @@ export const translations = {
     othersDesc: 'Opciones alternativas',
     select: 'Seleccionar',
     backToSearch: 'Volver a la búsqueda',
-    tipTitle: '💡 Consejo SkyGo',
+    tipTitle: '💡 Consejo SkyGoo',
     tipDescription: 'Después de seleccionar el tipo de alojamiento, presentaremos 3 opciones personalizadas: Económica, Precio/Calidad y Premium - ¡todas con calidad garantizada!',
     
     // Travel Options
@@ -513,14 +513,14 @@ export const translations = {
     
     // Login
     loginTitle: 'Inicia sesión en tu cuenta',
-    loginDesc: 'Accede a tu cuenta SkyGo',
+    loginDesc: 'Accede a tu cuenta SkyGoo',
     noAccount: '¿No tienes cuenta?',
     signUp: 'Crear cuenta',
     forgotPassword: '¿Olvidaste tu contraseña?',
     
     // Testimonials
     testimonialsTitle: 'Lo que dicen nuestros clientes',
-    testimonialsDesc: 'Miles de viajeros confían en SkyGo',
+    testimonialsDesc: 'Miles de viajeros confían en SkyGoo',
     
     // Footer
     allRights: 'Todos los derechos reservados',
@@ -528,7 +528,7 @@ export const translations = {
   },
   fr: {
     // Header
-    appName: 'SkyGo',
+    appName: 'SkyGoo',
     appTagline: 'Voyages intelligents à portée de main',
     login: 'Se connecter',
     logout: 'Se déconnecter',
@@ -569,7 +569,7 @@ export const translations = {
     othersDesc: 'Options alternatives',
     select: 'Sélectionner',
     backToSearch: 'Retour à la recherche',
-    tipTitle: '💡 Conseil SkyGo',
+    tipTitle: '💡 Conseil SkyGoo',
     tipDescription: "Après avoir sélectionné le type d'hébergement, nous présenterons 3 options personnalisées: Économique, Prix/Qualité et Premium - toutes avec qualité garantie!",
     
     // Travel Options
@@ -688,14 +688,14 @@ export const translations = {
     
     // Login
     loginTitle: 'Connectez-vous à votre compte',
-    loginDesc: 'Accédez à votre compte SkyGo',
+    loginDesc: 'Accédez à votre compte SkyGoo',
     noAccount: "Vous n'avez pas de compte?",
     signUp: 'Créer un compte',
     forgotPassword: 'Mot de passe oublié?',
     
     // Testimonials
     testimonialsTitle: 'Ce que disent nos clients',
-    testimonialsDesc: 'Des milliers de voyageurs font confiance à SkyGo',
+    testimonialsDesc: 'Des milliers de voyageurs font confiance à SkyGoo',
     
     // Footer
     allRights: 'Tous droits réservés',

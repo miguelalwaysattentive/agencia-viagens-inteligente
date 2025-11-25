@@ -26,10 +26,14 @@ import {
   Building2,
   Calendar,
   Users,
+  Mail,
+  FileText,
+  Ticket,
 } from "lucide-react";
 import type { TravelOption, SearchData } from "../page";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Image from "next/image";
+import { Checkbox } from "@/components/ui/checkbox";
 
 interface OptionDetailsProps {
   option: TravelOption;
@@ -66,6 +70,8 @@ export function OptionDetails({ option, searchData, onBack, onConfirm }: OptionD
   const [selectedHotel, setSelectedHotel] = useState<Hotel | null>(null);
   const [selectedAirline, setSelectedAirline] = useState<Airline | null>(null);
   const [showTransfer, setShowTransfer] = useState(false);
+  const [addItinerary, setAddItinerary] = useState(false);
+  const [addTicketsPackage, setAddTicketsPackage] = useState(false);
 
   // Dados simulados de hotéis
   const hotels: Hotel[] = [
@@ -160,7 +166,20 @@ export function OptionDetails({ option, searchData, onBack, onConfirm }: OptionD
     const hotelPrice = selectedHotel ? selectedHotel.price : hotels[0].price;
     const airlinePrice = selectedAirline ? selectedAirline.price : airlines[0].price;
     const baseTotal = hotelPrice + airlinePrice;
-    return Math.round(baseTotal * 1.1); // +10% taxa
+    
+    let extras = 0;
+    if (addItinerary) extras += 15;
+    if (addTicketsPackage) extras += 80;
+    
+    return baseTotal + extras;
+  };
+
+  const serviceFee = () => {
+    return Math.round(totalPrice() * 0.1);
+  };
+
+  const finalTotal = () => {
+    return totalPrice() + serviceFee();
   };
 
   return (
@@ -326,6 +345,105 @@ export function OptionDetails({ option, searchData, onBack, onConfirm }: OptionD
         </CardContent>
       </Card>
 
+      {/* Extras Opcionais */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        {/* Roteiro Personalizado */}
+        <Card className="bg-gradient-to-br from-orange-900/20 to-amber-900/20 border-orange-800">
+          <CardContent className="p-6">
+            <div className="flex items-start gap-4">
+              <Checkbox
+                id="itinerary"
+                checked={addItinerary}
+                onCheckedChange={(checked) => setAddItinerary(checked as boolean)}
+                className="mt-1"
+              />
+              <div className="flex-1">
+                <label htmlFor="itinerary" className="cursor-pointer">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="bg-orange-900/50 p-2 rounded-lg">
+                      <FileText className="w-5 h-5 text-orange-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-white">
+                        {t.personalizedItinerary}
+                      </h3>
+                      <p className="text-sm text-orange-400 font-semibold">+€15</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-300 mb-3">
+                    {t.itineraryDesc}
+                  </p>
+                  <div className="bg-gray-900/50 p-3 rounded-lg">
+                    <ul className="text-xs text-gray-400 space-y-1">
+                      <li className="flex items-center gap-2">
+                        <Mail className="w-3 h-3" />
+                        {t.itineraryFeature1}
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Calendar className="w-3 h-3" />
+                        {t.itineraryFeature2}
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <MapPin className="w-3 h-3" />
+                        {t.itineraryFeature3}
+                      </li>
+                    </ul>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Pacote de Bilhetes Turísticos */}
+        <Card className="bg-gradient-to-br from-purple-900/20 to-pink-900/20 border-purple-800">
+          <CardContent className="p-6">
+            <div className="flex items-start gap-4">
+              <Checkbox
+                id="tickets"
+                checked={addTicketsPackage}
+                onCheckedChange={(checked) => setAddTicketsPackage(checked as boolean)}
+                className="mt-1"
+              />
+              <div className="flex-1">
+                <label htmlFor="tickets" className="cursor-pointer">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="bg-purple-900/50 p-2 rounded-lg">
+                      <Ticket className="w-5 h-5 text-purple-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-white">
+                        {t.ticketsPackage}
+                      </h3>
+                      <p className="text-sm text-purple-400 font-semibold">+€80</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-300 mb-3">
+                    {t.ticketsDesc}
+                  </p>
+                  <div className="bg-gray-900/50 p-3 rounded-lg">
+                    <ul className="text-xs text-gray-400 space-y-1">
+                      <li className="flex items-center gap-2">
+                        <Ticket className="w-3 h-3" />
+                        {t.ticketsFeature1}
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Mail className="w-3 h-3" />
+                        {t.ticketsFeature2}
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Clock className="w-3 h-3" />
+                        {t.ticketsFeature3}
+                      </li>
+                    </ul>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
       {/* Opção de Transfer */}
       <Card className="bg-gradient-to-r from-green-900/20 to-emerald-900/20 border-green-800 mb-8">
         <CardContent className="p-6">
@@ -355,14 +473,24 @@ export function OptionDetails({ option, searchData, onBack, onConfirm }: OptionD
       {/* Resumo e Confirmação */}
       <Card className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 border-purple-700">
         <CardContent className="p-6">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h3 className="text-2xl font-bold text-white mb-2">{t.total}</h3>
-              <p className="text-gray-400">{t.priceWithTax}</p>
+          <div className="space-y-4 mb-6">
+            <div className="flex items-center justify-between text-gray-300">
+              <span>{t.basePrice}:</span>
+              <span className="text-xl font-semibold">€{totalPrice()}</span>
             </div>
-            <div className="text-right">
-              <p className="text-4xl font-bold text-white">€{totalPrice()}</p>
-              <p className="text-sm text-gray-400">{t.perPerson}</p>
+            <div className="flex items-center justify-between text-gray-300">
+              <span>Taxa de serviço (10%):</span>
+              <span className="text-xl font-semibold">€{serviceFee()}</span>
+            </div>
+            <Separator className="bg-gray-700" />
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-2xl font-bold text-white">{t.total}</h3>
+                <p className="text-sm text-gray-400">{t.perPerson}</p>
+              </div>
+              <div className="text-right">
+                <p className="text-4xl font-bold text-white">€{finalTotal()}</p>
+              </div>
             </div>
           </div>
           <Button
@@ -422,11 +550,8 @@ export function OptionDetails({ option, searchData, onBack, onConfirm }: OptionD
                       </div>
                       <div className="flex items-center justify-between">
                         <p className="text-2xl font-bold text-white">
-                          €{Math.round(hotel.price * 1.1)}
+                          €{hotel.price}
                         </p>
-                        <Badge variant="secondary" className="bg-gray-700 text-gray-300">
-                          {t.basePrice}: €{hotel.price}
-                        </Badge>
                       </div>
                     </div>
                   </div>
@@ -462,10 +587,7 @@ export function OptionDetails({ option, searchData, onBack, onConfirm }: OptionD
                     <h4 className="text-lg font-semibold text-white">{airline.name}</h4>
                     <div className="text-right">
                       <p className="text-2xl font-bold text-white">
-                        €{Math.round(airline.price * 1.1)}
-                      </p>
-                      <p className="text-xs text-gray-400">
-                        {t.basePrice}: €{airline.price}
+                        €{airline.price}
                       </p>
                     </div>
                   </div>
