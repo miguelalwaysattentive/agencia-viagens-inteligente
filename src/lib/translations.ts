@@ -1,0 +1,523 @@
+export type Language = 'pt' | 'en' | 'es' | 'fr';
+
+export const translations = {
+  pt: {
+    // Header
+    appName: 'SkyGo',
+    appTagline: 'Viagens inteligentes ao seu alcance',
+    login: 'Entrar',
+    logout: 'Sair',
+    myAccount: 'Minha Conta',
+    
+    // Search Section
+    findPerfectTrip: 'Encontre a viagem perfeita',
+    searchDestinations: 'Pesquise destinos em qualquer lugar do mundo e descubra as melhores ofertas',
+    searchTravel: 'Pesquisar Viagem',
+    enterDetails: 'Insira a origem, destino e as datas da sua viagem',
+    departure: 'Partida',
+    destination: 'Destino',
+    checkIn: 'Check-in',
+    checkOut: 'Check-out',
+    searchTravels: 'Pesquisar Viagens',
+    exampleOrigin: 'Ex: Lisboa, Portugal',
+    exampleDestination: 'Ex: Paris, França',
+    
+    // Features
+    flightsIncluded: 'Voos Incluídos',
+    flightsDesc: 'Pacotes completos com voo e alojamento',
+    qualityAccommodation: 'Alojamentos de Qualidade',
+    qualityDesc: 'Qualidade garantida em todas as opções',
+    bestPrice: 'Melhor Preço',
+    bestPriceDesc: 'Comparamos para você economizar',
+    
+    // Accommodation Selection
+    chooseAccommodation: 'Escolha o tipo de alojamento',
+    hotels: 'Hotéis',
+    hotelsDesc: 'Conforto e serviços completos',
+    apartments: 'Apartamentos',
+    apartmentsDesc: 'Espaço e privacidade',
+    hostels: 'Hostels',
+    hostelsDesc: 'Económico e social',
+    villas: 'Villas',
+    villasDesc: 'Luxo e exclusividade',
+    others: 'Outros',
+    othersDesc: 'Opções alternativas',
+    select: 'Selecionar',
+    backToSearch: 'Voltar à pesquisa',
+    tipTitle: '💡 Dica SkyGo',
+    tipDescription: 'Após selecionar o tipo de alojamento, apresentaremos 3 opções personalizadas: Económica, Preço/Qualidade e Premium - todas com qualidade garantida!',
+    
+    // Travel Options
+    chooseIdealOption: 'Escolha a sua opção ideal',
+    personalizedOptions: 'opções personalizadas para',
+    searching: 'A pesquisar as melhores opções...',
+    comparingOffers: 'Estamos a comparar centenas de ofertas para si',
+    economicOption: 'Opção Económica',
+    economicDesc: 'Melhor preço mantendo qualidade',
+    balancedOption: 'Preço/Qualidade',
+    balancedDesc: 'Equilíbrio perfeito para a maioria',
+    premiumOption: 'Opção Premium',
+    premiumDesc: 'Máximo conforto e luxo',
+    recommended: 'Recomendado',
+    accommodation: 'ALOJAMENTO',
+    flight: 'VOO',
+    perPerson: 'por pessoa',
+    basePrice: 'Preço base',
+    selectOption: 'Selecionar esta opção',
+    allPricesInclude: 'Todos os preços incluem taxa de serviço de 10%',
+    noCosts: 'Os valores apresentados já incluem a nossa taxa de serviço. Sem custos escondidos - o que vê é o que paga!',
+    back: 'Voltar',
+    
+    // Payment
+    paymentDetails: 'Detalhes de Pagamento',
+    securePayment: 'Pagamento seguro e protegido',
+    bookingSummary: 'Resumo da Reserva',
+    total: 'Total',
+    cardNumber: 'Número do Cartão',
+    cardholderName: 'Nome no Cartão',
+    expiryDate: 'Validade',
+    cvv: 'CVV',
+    completePayment: 'Completar Pagamento',
+    
+    // Account Creation
+    createAccount: 'Criar Conta',
+    almostDone: 'Quase concluído! Crie a sua conta para aceder à reserva',
+    fullName: 'Nome Completo',
+    email: 'Email',
+    password: 'Palavra-passe',
+    subscribeOffers: 'Quero receber ofertas e promoções exclusivas',
+    createAccountBtn: 'Criar Conta e Finalizar',
+    bookingConfirmed: 'Reserva Confirmada!',
+    confirmationSent: 'Enviámos a confirmação da sua reserva para',
+    bookingDetails: 'Detalhes da Reserva',
+    newSearch: 'Nova Pesquisa',
+    
+    // Login
+    loginTitle: 'Entrar na sua conta',
+    loginDesc: 'Aceda à sua conta SkyGo',
+    noAccount: 'Não tem conta?',
+    signUp: 'Criar conta',
+    forgotPassword: 'Esqueceu a palavra-passe?',
+    
+    // Testimonials
+    testimonialsTitle: 'O que dizem os nossos clientes',
+    testimonialsDesc: 'Milhares de viajantes confiam na SkyGo',
+    
+    // Footer
+    allRights: 'Todos os direitos reservados',
+    platformDesc: 'Plataforma inteligente de reservas de viagens',
+  },
+  en: {
+    // Header
+    appName: 'SkyGo',
+    appTagline: 'Smart travel at your fingertips',
+    login: 'Login',
+    logout: 'Logout',
+    myAccount: 'My Account',
+    
+    // Search Section
+    findPerfectTrip: 'Find your perfect trip',
+    searchDestinations: 'Search destinations anywhere in the world and discover the best deals',
+    searchTravel: 'Search Travel',
+    enterDetails: 'Enter your origin, destination and travel dates',
+    departure: 'Departure',
+    destination: 'Destination',
+    checkIn: 'Check-in',
+    checkOut: 'Check-out',
+    searchTravels: 'Search Travels',
+    exampleOrigin: 'E.g: Lisbon, Portugal',
+    exampleDestination: 'E.g: Paris, France',
+    
+    // Features
+    flightsIncluded: 'Flights Included',
+    flightsDesc: 'Complete packages with flight and accommodation',
+    qualityAccommodation: 'Quality Accommodation',
+    qualityDesc: 'Quality guaranteed in all options',
+    bestPrice: 'Best Price',
+    bestPriceDesc: 'We compare so you save',
+    
+    // Accommodation Selection
+    chooseAccommodation: 'Choose accommodation type',
+    hotels: 'Hotels',
+    hotelsDesc: 'Comfort and full services',
+    apartments: 'Apartments',
+    apartmentsDesc: 'Space and privacy',
+    hostels: 'Hostels',
+    hostelsDesc: 'Budget and social',
+    villas: 'Villas',
+    villasDesc: 'Luxury and exclusivity',
+    others: 'Others',
+    othersDesc: 'Alternative options',
+    select: 'Select',
+    backToSearch: 'Back to search',
+    tipTitle: '💡 SkyGo Tip',
+    tipDescription: 'After selecting the accommodation type, we will present 3 personalized options: Economic, Price/Quality and Premium - all with guaranteed quality!',
+    
+    // Travel Options
+    chooseIdealOption: 'Choose your ideal option',
+    personalizedOptions: 'personalized options for',
+    searching: 'Searching for the best options...',
+    comparingOffers: 'We are comparing hundreds of offers for you',
+    economicOption: 'Economic Option',
+    economicDesc: 'Best price maintaining quality',
+    balancedOption: 'Price/Quality',
+    balancedDesc: 'Perfect balance for most',
+    premiumOption: 'Premium Option',
+    premiumDesc: 'Maximum comfort and luxury',
+    recommended: 'Recommended',
+    accommodation: 'ACCOMMODATION',
+    flight: 'FLIGHT',
+    perPerson: 'per person',
+    basePrice: 'Base price',
+    selectOption: 'Select this option',
+    allPricesInclude: 'All prices include 10% service fee',
+    noCosts: 'The prices shown already include our service fee. No hidden costs - what you see is what you pay!',
+    back: 'Back',
+    
+    // Payment
+    paymentDetails: 'Payment Details',
+    securePayment: 'Secure and protected payment',
+    bookingSummary: 'Booking Summary',
+    total: 'Total',
+    cardNumber: 'Card Number',
+    cardholderName: 'Cardholder Name',
+    expiryDate: 'Expiry Date',
+    cvv: 'CVV',
+    completePayment: 'Complete Payment',
+    
+    // Account Creation
+    createAccount: 'Create Account',
+    almostDone: 'Almost done! Create your account to access the booking',
+    fullName: 'Full Name',
+    email: 'Email',
+    password: 'Password',
+    subscribeOffers: 'I want to receive exclusive offers and promotions',
+    createAccountBtn: 'Create Account and Finish',
+    bookingConfirmed: 'Booking Confirmed!',
+    confirmationSent: 'We sent the confirmation of your booking to',
+    bookingDetails: 'Booking Details',
+    newSearch: 'New Search',
+    
+    // Login
+    loginTitle: 'Login to your account',
+    loginDesc: 'Access your SkyGo account',
+    noAccount: "Don't have an account?",
+    signUp: 'Sign up',
+    forgotPassword: 'Forgot password?',
+    
+    // Testimonials
+    testimonialsTitle: 'What our customers say',
+    testimonialsDesc: 'Thousands of travelers trust SkyGo',
+    
+    // Footer
+    allRights: 'All rights reserved',
+    platformDesc: 'Smart travel booking platform',
+  },
+  es: {
+    // Header
+    appName: 'SkyGo',
+    appTagline: 'Viajes inteligentes a tu alcance',
+    login: 'Iniciar sesión',
+    logout: 'Cerrar sesión',
+    myAccount: 'Mi Cuenta',
+    
+    // Search Section
+    findPerfectTrip: 'Encuentra tu viaje perfecto',
+    searchDestinations: 'Busca destinos en cualquier lugar del mundo y descubre las mejores ofertas',
+    searchTravel: 'Buscar Viaje',
+    enterDetails: 'Ingresa tu origen, destino y fechas de viaje',
+    departure: 'Salida',
+    destination: 'Destino',
+    checkIn: 'Entrada',
+    checkOut: 'Salida',
+    searchTravels: 'Buscar Viajes',
+    exampleOrigin: 'Ej: Lisboa, Portugal',
+    exampleDestination: 'Ej: París, Francia',
+    
+    // Features
+    flightsIncluded: 'Vuelos Incluidos',
+    flightsDesc: 'Paquetes completos con vuelo y alojamiento',
+    qualityAccommodation: 'Alojamiento de Calidad',
+    qualityDesc: 'Calidad garantizada en todas las opciones',
+    bestPrice: 'Mejor Precio',
+    bestPriceDesc: 'Comparamos para que ahorres',
+    
+    // Accommodation Selection
+    chooseAccommodation: 'Elige el tipo de alojamiento',
+    hotels: 'Hoteles',
+    hotelsDesc: 'Comodidad y servicios completos',
+    apartments: 'Apartamentos',
+    apartmentsDesc: 'Espacio y privacidad',
+    hostels: 'Hostels',
+    hostelsDesc: 'Económico y social',
+    villas: 'Villas',
+    villasDesc: 'Lujo y exclusividad',
+    others: 'Otros',
+    othersDesc: 'Opciones alternativas',
+    select: 'Seleccionar',
+    backToSearch: 'Volver a la búsqueda',
+    tipTitle: '💡 Consejo SkyGo',
+    tipDescription: 'Después de seleccionar el tipo de alojamiento, presentaremos 3 opciones personalizadas: Económica, Precio/Calidad y Premium - ¡todas con calidad garantizada!',
+    
+    // Travel Options
+    chooseIdealOption: 'Elige tu opción ideal',
+    personalizedOptions: 'opciones personalizadas para',
+    searching: 'Buscando las mejores opciones...',
+    comparingOffers: 'Estamos comparando cientos de ofertas para ti',
+    economicOption: 'Opción Económica',
+    economicDesc: 'Mejor precio manteniendo calidad',
+    balancedOption: 'Precio/Calidad',
+    balancedDesc: 'Equilibrio perfecto para la mayoría',
+    premiumOption: 'Opción Premium',
+    premiumDesc: 'Máximo confort y lujo',
+    recommended: 'Recomendado',
+    accommodation: 'ALOJAMIENTO',
+    flight: 'VUELO',
+    perPerson: 'por persona',
+    basePrice: 'Precio base',
+    selectOption: 'Seleccionar esta opción',
+    allPricesInclude: 'Todos los precios incluyen tarifa de servicio del 10%',
+    noCosts: 'Los precios mostrados ya incluyen nuestra tarifa de servicio. Sin costos ocultos - ¡lo que ves es lo que pagas!',
+    back: 'Volver',
+    
+    // Payment
+    paymentDetails: 'Detalles de Pago',
+    securePayment: 'Pago seguro y protegido',
+    bookingSummary: 'Resumen de Reserva',
+    total: 'Total',
+    cardNumber: 'Número de Tarjeta',
+    cardholderName: 'Nombre en la Tarjeta',
+    expiryDate: 'Fecha de Vencimiento',
+    cvv: 'CVV',
+    completePayment: 'Completar Pago',
+    
+    // Account Creation
+    createAccount: 'Crear Cuenta',
+    almostDone: '¡Casi listo! Crea tu cuenta para acceder a la reserva',
+    fullName: 'Nombre Completo',
+    email: 'Email',
+    password: 'Contraseña',
+    subscribeOffers: 'Quiero recibir ofertas y promociones exclusivas',
+    createAccountBtn: 'Crear Cuenta y Finalizar',
+    bookingConfirmed: '¡Reserva Confirmada!',
+    confirmationSent: 'Enviamos la confirmación de tu reserva a',
+    bookingDetails: 'Detalles de la Reserva',
+    newSearch: 'Nueva Búsqueda',
+    
+    // Login
+    loginTitle: 'Inicia sesión en tu cuenta',
+    loginDesc: 'Accede a tu cuenta SkyGo',
+    noAccount: '¿No tienes cuenta?',
+    signUp: 'Crear cuenta',
+    forgotPassword: '¿Olvidaste tu contraseña?',
+    
+    // Testimonials
+    testimonialsTitle: 'Lo que dicen nuestros clientes',
+    testimonialsDesc: 'Miles de viajeros confían en SkyGo',
+    
+    // Footer
+    allRights: 'Todos los derechos reservados',
+    platformDesc: 'Plataforma inteligente de reservas de viajes',
+  },
+  fr: {
+    // Header
+    appName: 'SkyGo',
+    appTagline: 'Voyages intelligents à portée de main',
+    login: 'Se connecter',
+    logout: 'Se déconnecter',
+    myAccount: 'Mon Compte',
+    
+    // Search Section
+    findPerfectTrip: 'Trouvez votre voyage parfait',
+    searchDestinations: "Recherchez des destinations partout dans le monde et découvrez les meilleures offres",
+    searchTravel: 'Rechercher un Voyage',
+    enterDetails: 'Entrez votre origine, destination et dates de voyage',
+    departure: 'Départ',
+    destination: 'Destination',
+    checkIn: 'Arrivée',
+    checkOut: 'Départ',
+    searchTravels: 'Rechercher des Voyages',
+    exampleOrigin: 'Ex: Lisbonne, Portugal',
+    exampleDestination: 'Ex: Paris, France',
+    
+    // Features
+    flightsIncluded: 'Vols Inclus',
+    flightsDesc: 'Forfaits complets avec vol et hébergement',
+    qualityAccommodation: 'Hébergement de Qualité',
+    qualityDesc: 'Qualité garantie dans toutes les options',
+    bestPrice: 'Meilleur Prix',
+    bestPriceDesc: 'Nous comparons pour que vous économisiez',
+    
+    // Accommodation Selection
+    chooseAccommodation: "Choisissez le type d'hébergement",
+    hotels: 'Hôtels',
+    hotelsDesc: 'Confort et services complets',
+    apartments: 'Appartements',
+    apartmentsDesc: 'Espace et intimité',
+    hostels: 'Auberges',
+    hostelsDesc: 'Économique et social',
+    villas: 'Villas',
+    villasDesc: 'Luxe et exclusivité',
+    others: 'Autres',
+    othersDesc: 'Options alternatives',
+    select: 'Sélectionner',
+    backToSearch: 'Retour à la recherche',
+    tipTitle: '💡 Conseil SkyGo',
+    tipDescription: "Après avoir sélectionné le type d'hébergement, nous présenterons 3 options personnalisées: Économique, Prix/Qualité et Premium - toutes avec qualité garantie!",
+    
+    // Travel Options
+    chooseIdealOption: 'Choisissez votre option idéale',
+    personalizedOptions: 'options personnalisées pour',
+    searching: 'Recherche des meilleures options...',
+    comparingOffers: 'Nous comparons des centaines d\'offres pour vous',
+    economicOption: 'Option Économique',
+    economicDesc: 'Meilleur prix en maintenant la qualité',
+    balancedOption: 'Prix/Qualité',
+    balancedDesc: 'Équilibre parfait pour la plupart',
+    premiumOption: 'Option Premium',
+    premiumDesc: 'Confort et luxe maximum',
+    recommended: 'Recommandé',
+    accommodation: 'HÉBERGEMENT',
+    flight: 'VOL',
+    perPerson: 'par personne',
+    basePrice: 'Prix de base',
+    selectOption: 'Sélectionner cette option',
+    allPricesInclude: 'Tous les prix incluent des frais de service de 10%',
+    noCosts: 'Les prix affichés incluent déjà nos frais de service. Pas de coûts cachés - ce que vous voyez est ce que vous payez!',
+    back: 'Retour',
+    
+    // Payment
+    paymentDetails: 'Détails de Paiement',
+    securePayment: 'Paiement sécurisé et protégé',
+    bookingSummary: 'Résumé de Réservation',
+    total: 'Total',
+    cardNumber: 'Numéro de Carte',
+    cardholderName: 'Nom sur la Carte',
+    expiryDate: "Date d'Expiration",
+    cvv: 'CVV',
+    completePayment: 'Finaliser le Paiement',
+    
+    // Account Creation
+    createAccount: 'Créer un Compte',
+    almostDone: 'Presque terminé! Créez votre compte pour accéder à la réservation',
+    fullName: 'Nom Complet',
+    email: 'Email',
+    password: 'Mot de passe',
+    subscribeOffers: 'Je veux recevoir des offres et promotions exclusives',
+    createAccountBtn: 'Créer un Compte et Terminer',
+    bookingConfirmed: 'Réservation Confirmée!',
+    confirmationSent: 'Nous avons envoyé la confirmation de votre réservation à',
+    bookingDetails: 'Détails de la Réservation',
+    newSearch: 'Nouvelle Recherche',
+    
+    // Login
+    loginTitle: 'Connectez-vous à votre compte',
+    loginDesc: 'Accédez à votre compte SkyGo',
+    noAccount: "Vous n'avez pas de compte?",
+    signUp: 'Créer un compte',
+    forgotPassword: 'Mot de passe oublié?',
+    
+    // Testimonials
+    testimonialsTitle: 'Ce que disent nos clients',
+    testimonialsDesc: 'Des milliers de voyageurs font confiance à SkyGo',
+    
+    // Footer
+    allRights: 'Tous droits réservés',
+    platformDesc: 'Plateforme intelligente de réservation de voyages',
+  },
+};
+
+export const testimonials = {
+  pt: [
+    {
+      name: 'Maria Silva',
+      location: 'Lisboa, Portugal',
+      rating: 5,
+      text: 'Experiência incrível! Encontrei o melhor preço para Paris e o processo foi super simples. Recomendo!',
+      avatar: 'MS',
+    },
+    {
+      name: 'João Santos',
+      location: 'Porto, Portugal',
+      rating: 5,
+      text: 'A opção Premium valeu cada cêntimo. Hotel maravilhoso e voo confortável. Voltarei a usar!',
+      avatar: 'JS',
+    },
+    {
+      name: 'Ana Costa',
+      location: 'Faro, Portugal',
+      rating: 5,
+      text: 'Adorei as 3 opções apresentadas. Escolhi a Preço/Qualidade e foi perfeito para mim!',
+      avatar: 'AC',
+    },
+  ],
+  en: [
+    {
+      name: 'John Smith',
+      location: 'London, UK',
+      rating: 5,
+      text: 'Amazing experience! Found the best price for Barcelona and the process was super simple. Highly recommend!',
+      avatar: 'JS',
+    },
+    {
+      name: 'Sarah Johnson',
+      location: 'New York, USA',
+      rating: 5,
+      text: 'The Premium option was worth every penny. Wonderful hotel and comfortable flight. Will use again!',
+      avatar: 'SJ',
+    },
+    {
+      name: 'Michael Brown',
+      location: 'Sydney, Australia',
+      rating: 5,
+      text: 'Loved the 3 options presented. Chose the Price/Quality and it was perfect for me!',
+      avatar: 'MB',
+    },
+  ],
+  es: [
+    {
+      name: 'Carlos García',
+      location: 'Madrid, España',
+      rating: 5,
+      text: '¡Experiencia increíble! Encontré el mejor precio para Roma y el proceso fue súper simple. ¡Recomiendo!',
+      avatar: 'CG',
+    },
+    {
+      name: 'Laura Martínez',
+      location: 'Barcelona, España',
+      rating: 5,
+      text: 'La opción Premium valió cada céntimo. Hotel maravilloso y vuelo cómodo. ¡Volveré a usar!',
+      avatar: 'LM',
+    },
+    {
+      name: 'Diego Rodríguez',
+      location: 'Valencia, España',
+      rating: 5,
+      text: 'Me encantaron las 3 opciones presentadas. Elegí Precio/Calidad y fue perfecto para mí!',
+      avatar: 'DR',
+    },
+  ],
+  fr: [
+    {
+      name: 'Pierre Dubois',
+      location: 'Paris, France',
+      rating: 5,
+      text: 'Expérience incroyable! J\'ai trouvé le meilleur prix pour Londres et le processus était super simple. Je recommande!',
+      avatar: 'PD',
+    },
+    {
+      name: 'Sophie Martin',
+      location: 'Lyon, France',
+      rating: 5,
+      text: 'L\'option Premium valait chaque centime. Hôtel merveilleux et vol confortable. Je réutiliserai!',
+      avatar: 'SM',
+    },
+    {
+      name: 'Luc Bernard',
+      location: 'Marseille, France',
+      rating: 5,
+      text: 'J\'ai adoré les 3 options présentées. J\'ai choisi Prix/Qualité et c\'était parfait pour moi!',
+      avatar: 'LB',
+    },
+  ],
+};
